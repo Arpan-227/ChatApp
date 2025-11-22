@@ -1,0 +1,125 @@
+/* General body styling */
+body {
+  background: linear-gradient(135deg, #171747, #2c2c7c);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+}
+
+/* Container for title + form */
+.container {
+  text-align: center;
+}
+
+/* Main page header */
+.container h1 {
+  color: white;
+  font-size: 3rem;
+  margin-bottom: 2rem;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+  font-family: cursive;
+}
+
+/* Form box */
+.login, .register {
+  background: white;
+  padding: 2.5rem;
+  border-radius: 15px;
+  width: 90%;
+  max-width: 400px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  text-align: center;
+}
+
+/* Form heading */
+.login h2, .register h2 {
+  font-size: 2rem;
+  color: #171747;
+  margin-bottom: 1.5rem;
+  font-family: cursive;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+}
+
+/* Input fields */
+.login input, .register input {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  margin: 0.5rem 0 1.2rem;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  transition: 0.2s;
+}
+
+/* Focus on input */
+.login input:focus, .register input:focus {
+  border-color: #171747;
+  outline: none;
+  box-shadow: 0 0 8px rgba(23, 23, 71, 0.3);
+}
+
+/* Buttons */
+button {
+  width: 100%;
+  padding: 0.8rem 0;
+  border: none;
+  background: #171747;
+  color: white;
+  font-size: 1.2rem;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+  font-weight: bold;
+}
+
+/* Button hover effect */
+button:hover {
+  background: #2c2c7c;
+}
+
+/* Paragraph below form (links to register/login) */
+p {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  color: #333;
+}
+
+/* Anchor links */
+a {
+  color: #171747;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+a:hover {
+  color: #2c2c7c;
+}
+
+/* Error messages */
+.error {
+  color: red;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+/* Responsive adjustments for mobile */
+@media (max-width: 500px) {
+  .login, .register {
+    padding: 2rem 1.5rem;
+  }
+
+  .login h2, .register h2 {
+    font-size: 1.8rem;
+  }
+
+  button {
+    font-size: 1.1rem;
+  }
+
+  .container h1 {
+    font-size: 2.5rem;
+  }
+}

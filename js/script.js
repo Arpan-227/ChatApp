@@ -1,46 +1,59 @@
+let currentPartner = 0;
+const msgBox = document.getElementById('msgBox');
+const inputMsg = document.getElementById('input_msg');
+const imageInput = document.getElementById('image_input');
 
+// Emoji picker
+const button = document.querySelector('#emojiBtn');
+const picker = new EmojiButton.EmojiButton();
+picker.on('emoji', emoji => {
+    inputMsg.value += emoji;
+});
+button.addEventListener('click', () => picker.togglePicker(button));
 
-// Read Messages from the DataBase 
+// Open chat with a partner
+function openChat(partner_id, name) {
+    currentPartner = partner_id;
+    document.getElementById('chatWith').innerText = name;
+    loadMessages();
+}
 
-let msgdiv=document.querySelector(".msg");
+// Load messages
+function loadMessages() {
+    if(currentPartner == 0) return;
+    fetch(`readmsg.php?partner_id=${currentPartner}`)
+    .then(r => r.text())
+    .then(data => {
+        msgBox.innerHTML = data;
+        msgBox.scrollTop = msgBox.scrollHeight;
+    });
+}
+
+// Auto-refresh messages
 setInterval(() => {
-  fetch("readMsg.php").then(
-    r=>{
-     if(r.ok){
-      return r.text();
-     }
-    }
-  ).then(
-    d=>{
-      msgdiv.innerHTML=d;
-    }
-  )
-}, 500);
+    if(currentPartner != 0) loadMessages();
+}, 1000);
 
+// Send message
+function sendMessage() {
+    if(currentPartner == 0) return;
 
+    const formData = new FormData();
+    formData.append('receiver_id', currentPartner);
+    formData.append('msg', inputMsg.value);
+    if(imageInput.files[0]) formData.append('image', imageInput.files[0]);
 
-
-
-
-// ADD Messages to the DataBase 
-window.onkeydown=(e)=>{
-  if(e.key=="Enter"){
-    update()
-  }
+    fetch('addmsg.php', {
+        method: 'POST',
+        body: formData
+    }).then(() => {
+        inputMsg.value = '';
+        imageInput.value = '';
+        loadMessages();
+    });
 }
-function update(){
-  let msg=input_msg.value;
-  input_msg.value="";
-  fetch(`addMsg.php?msg=${msg}`).then(
-    r=>{
-      if(r.ok){
-        return r.text();
-      }
-    }
-  ).then(
-    d=>{
-      console.log("msg has been added")
-      msgdiv.scrollTop=(msgdiv.scrollHeight-msgdiv.clientHeight);
-    }
-  )
-}
+
+// Enter key sends message
+inputMsg.addEventListener('keydown', e => {
+    if(e.key === 'Enter') sendMessage();
+});

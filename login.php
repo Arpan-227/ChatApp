@@ -2,84 +2,53 @@
 include "db.php";
 session_start();
 
-if(isset($_POST["name"]) && isset($_POST["phone"])){
-  
-  $name=$_POST["name"];
-  $phone=$_POST["phone"];
+if(isset($_POST["phone"]) && isset($_POST["password"])){
+    $phone = mysqli_real_escape_string($db, $_POST["phone"]);
+    $password = mysqli_real_escape_string($db, $_POST["password"]);
 
-  $q="SELECT * FROM `users` WHERE uname='$name' && phone='$phone'";
-  
-  if($rq=mysqli_query($db,$q)){
+    $q = "SELECT * FROM users WHERE phone='$phone'";
+    $rq = mysqli_query($db, $q);
 
-    if(mysqli_num_rows($rq)==1){
-      
-      $_SESSION["userName"]=$name;
-      $_SESSION["phone"]=$phone;
-      header("location: index.php");
-
-
-
-    }else{
-
-
-      $q="SELECT * FROM `users` WHERE phone='$phone'";
-      if($rq=mysqli_query($db,$q)){
-        if(mysqli_num_rows($rq)==1){
-          echo "<script>alert($phone+' is already taken by another person')</script>";
-        }else{
-
-          $q="INSERT INTO `users`(`uname`, `phone`) VALUES ('$name','$phone')";
-          if($rq=mysqli_query($db,$q)){
-            $q="SELECT * FROM `users` WHERE uname='$name' && phone='$phone'";
-            if($rq=mysqli_query($db,$q)){
-              if(mysqli_num_rows($rq)==1){
-
-                $_SESSION["userName"]=$name;
-                $_SESSION["phone"]=$phone;
-                header("location: index.php");
-
-              }
-            }
-
-          }
-
+    if(mysqli_num_rows($rq) == 1){
+        $user = mysqli_fetch_assoc($rq);
+        if(password_verify($password, $user['password'])){
+            $_SESSION['user_id'] = $user['id'];
+            $_SESSION['userName'] = $user['uname'];
+            $_SESSION['phone'] = $user['phone'];
+            header("Location: index.php");
+            exit();
+        } else {
+            $error = "Incorrect password!";
         }
-      }
+    } else {
+        $error = "User not found!";
     }
-  }
-
-
 }
-
-
 ?>
-
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ChatRoom</title>
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/login.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChatRoom Login</title>
+<link rel="stylesheet" href="css/login.css">
 </head>
 <body>
+
+<div class="container">
   <h1>ChatRoom</h1>
   <div class="login">
     <h2>Login</h2>
-    <p>This ChatRoom is the best example to demonstrate the concept of ChatBot and it's completely for begginners.</p>
+    <?php if(isset($error)) echo "<p style='color:red;'>$error</p>"; ?>
     <form action="" method="post">
-
-      <h3>UserName</h3>
-      <input type="text" placeholder="Short Name" name="name">
-
-      <h3>Mobile No:</h3>
-      <input type="number" placeholder="with country code" min="1111111" max="999999999999999" name="phone">
-
-      <button>Login / Register</button>
-
+        <input type="number" placeholder="Phone Number" name="phone" required>
+        <input type="password" placeholder="Password" name="password" required>
+        <button>Login</button>
+        <p>Don't have an account? <a href="register.php">Register</a></p>
     </form>
   </div>
+</div>
+
 </body>
 </html>
